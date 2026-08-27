@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 4 - Produtos com Herança</title>
+</head>
+<body>
+    <h1>Exercício 4: Produtos com Herança</h1>
+
+    <script>
+        class Produto {
+          constructor(nome, preco) {
+            this.nome = nome;
+            this.preco = preco;
+          }
+
+          descrever() {
+            return `Produto: ${this.nome} | Preço: R$ ${this.preco.toFixed(2)}`;
+          }
+        }
+
+        class ProdutoDigital extends Produto {
+          constructor(nome, preco, tamanhoMB) {
+            super(nome, preco);
+            this.tamanhoMB = tamanhoMB;
+          }
+
+          descrever() {
+            return `${super.descrever()} | Tamanho: ${this.tamanhoMB} MB`;
+          }
+        }
+
+        const ebook = new ProdutoDigital("Aprenda JS em 30 Dias", 29.90, 15);
+        console.log(ebook.descrever());
+    </script>
+</body>
+</html>

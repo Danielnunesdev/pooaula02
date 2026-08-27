@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Herança e Polimorfismo</title>
+    <script>
+        class FormaGeometrica{
+            calcularArea(){
+                return"Metodo não implementado"
+            }
+        }
+        class Quadrado extends FormaGeometrica{
+            constructor(lado){
+                super();
+                this.lado = lado
+            }
+
+            calcularArea(){
+                return tghis.lado **2;
+            }
+        }
+        const figura =  new FormaGeometrica
+        console.log(figura.calcularAre());
+        const Quadrdo1 = new Quadrado
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

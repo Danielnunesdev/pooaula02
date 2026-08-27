@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 1 - Sistema Bancário</title>
+</head>
+<body>
+    <h1>Exercício 1: Sistema Bancário Encapsulado</h1>
+
+    <script>
+        class ContaBancaria {
+          #saldo = 0;
+
+          constructor(saldoInicial = 0) {
+            if (saldoInicial > 0) {
+              this.#saldo = saldoInicial;
+            }
+          }
+
+          depositar(valor) {
+            if (valor > 0) {
+              this.#saldo += valor;
+              console.log(`Depósito de R$ ${valor} realizado com sucesso.`);
+            } else {
+              console.log("Valor de depósito inválido.");
+            }
+          }
+
+          sacar(valor) {
+            if (valor <= 0) {
+              console.log("Valor de saque inválido.");
+            } else if (valor > this.#saldo) {
+              console.log("Saldo insuficiente para realizar o saque.");
+            } else {
+              this.#saldo -= valor;
+              console.log(`Saque de R$ ${valor} realizado com sucesso.`);
+            }
+          }
+
+          get saldo() {
+            return `R$ ${this.#saldo.toFixed(2).replace('.', ',')}`;
+          }
+        }
+
+        // Executando os testes no console
+        const minhaConta = new ContaBancaria(100);
+        minhaConta.depositar(50);
+        minhaConta.sacar(30);
+        console.log("Saldo atual:", minhaConta.saldo);
+    </script>
+</body>
+</html>
